@@ -20,7 +20,7 @@ echo.
 
 :loop
 pnputil /scan-devices >nul 2>&1
-for /f "delims=" %%s in ('powershell -NoProfile -Command "$d = Get-PnpDevice -PresentOnly -ErrorAction SilentlyContinue | Where-Object { $_.InstanceId -like '*6&277001A1&0&3*' -or $_.InstanceId -like '*VID_5986*' -or $_.InstanceId -like '*VID_0000&PID_0002*' } | Select-Object -First 1; if ($d) { ('{0,-6} {1} {2}' -f $d.Status, $d.Problem, $d.FriendlyName) } else { 'Tidak ada device di port kamera' }"') do set "STAT=%%s"
+for /f "delims=" %%s in ('powershell -NoProfile -Command "$d = Get-PnpDevice -PresentOnly -ErrorAction SilentlyContinue | Where-Object { $_.InstanceId -like '*7&1F7B3C11*' -or $_.InstanceId -like '*VID_32E6*' -or $_.InstanceId -like '*VID_0000&PID_0002*' } | Select-Object -First 1; if ($d) { ('{0,-6} {1} {2}' -f $d.Status, $d.Problem, $d.FriendlyName) } else { 'Tidak ada device di port kamera' }"') do set "STAT=%%s"
 echo [%time:~0,8%]  %STAT%
 echo %STAT% | findstr /C:"OK" >nul && (
     echo.

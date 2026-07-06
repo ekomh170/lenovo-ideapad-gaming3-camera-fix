@@ -10,12 +10,12 @@ for ($i = 0; $i -lt 8; $i++) {
 
     # Sudah OK? selesai.
     $ok = Get-PnpDevice -PresentOnly -ErrorAction SilentlyContinue |
-          Where-Object { $_.InstanceId -like '*VID_5986&PID_212B*' -and $_.Status -eq 'OK' }
+          Where-Object { $_.InstanceId -like '*VID_32E6&PID_D112*' -and $_.Status -eq 'OK' }
     if ($ok) { break }
 
     # Hapus node kamera yang gagal / phantom, lalu scan ulang.
     Get-PnpDevice -ErrorAction SilentlyContinue |
-        Where-Object { $_.InstanceId -like '*VID_0000&PID_0002*' -or $_.InstanceId -like '*VID_5986&PID_212B*' } |
+        Where-Object { $_.InstanceId -like '*VID_0000&PID_0002*' -or $_.InstanceId -like '*VID_32E6&PID_D112*' } |
         ForEach-Object { & pnputil.exe /remove-device $_.InstanceId 2>$null | Out-Null }
 
     & pnputil.exe /scan-devices 2>$null | Out-Null

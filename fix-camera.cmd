@@ -19,11 +19,11 @@ if not "%errorlevel%"=="0" (
 
 echo.
 echo ===== Status kamera SEBELUM =====
-powershell -NoProfile -Command "Get-PnpDevice -ErrorAction SilentlyContinue | Where-Object { $_.InstanceId -like '*6&277001A1&0&3*' -or $_.InstanceId -like '*VID_5986&PID_212B*' -or $_.InstanceId -like '*VID_0000&PID_0002*' } | Select-Object Status, Problem, FriendlyName, InstanceId | Format-List"
+powershell -NoProfile -Command "Get-PnpDevice -ErrorAction SilentlyContinue | Where-Object { $_.InstanceId -like '*7&1F7B3C11*' -or $_.InstanceId -like '*VID_32E6&PID_D112*' -or $_.InstanceId -like '*VID_0000&PID_0002*' } | Select-Object Status, Problem, FriendlyName, InstanceId | Format-List"
 
 echo.
 echo ===== Menghapus node USB yang gagal + phantom kamera =====
-for /f "delims=" %%i in ('powershell -NoProfile -Command "(Get-PnpDevice -ErrorAction SilentlyContinue | Where-Object { $_.InstanceId -like '*VID_0000&PID_0002*' -or $_.InstanceId -like '*VID_5986&PID_212B*' }).InstanceId"') do (
+for /f "delims=" %%i in ('powershell -NoProfile -Command "(Get-PnpDevice -ErrorAction SilentlyContinue | Where-Object { $_.InstanceId -like '*VID_0000&PID_0002*' -or $_.InstanceId -like '*VID_32E6&PID_D112*' }).InstanceId"') do (
     echo   - %%i
     pnputil /remove-device "%%i" >nul 2>&1
 )
@@ -36,7 +36,7 @@ timeout /t 4 /nobreak >nul
 
 echo.
 echo ===== Status kamera SESUDAH =====
-powershell -NoProfile -Command "Get-PnpDevice -PresentOnly -ErrorAction SilentlyContinue | Where-Object { $_.Class -in 'Camera','Image' -or $_.InstanceId -like '*6&277001A1&0&3*' -or $_.InstanceId -like '*VID_5986*' } | Select-Object Status, Problem, FriendlyName, InstanceId | Format-List"
+powershell -NoProfile -Command "Get-PnpDevice -PresentOnly -ErrorAction SilentlyContinue | Where-Object { $_.Class -in 'Camera','Image' -or $_.InstanceId -like '*7&1F7B3C11*' -or $_.InstanceId -like '*VID_32E6*' } | Select-Object Status, Problem, FriendlyName, InstanceId | Format-List"
 
 echo.
 echo Jika kamera muncul dengan Status = OK, berhasil.

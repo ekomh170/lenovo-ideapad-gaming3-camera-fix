@@ -40,7 +40,7 @@ if "%errorlevel%"=="0" (
     echo.
     echo Menjalankan sekali sekarang untuk tes...
     powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%PS1%"
-    powershell -NoProfile -Command "Get-PnpDevice -PresentOnly -EA SilentlyContinue | Where-Object { $_.InstanceId -like '*VID_5986*' } | Select-Object Status, FriendlyName | Format-List"
+    powershell -NoProfile -Command "Get-PnpDevice -PresentOnly -EA SilentlyContinue | Where-Object { $_.InstanceId -like '*VID_32E6*' } | Select-Object Status, FriendlyName | Format-List"
 ) else (
     echo Gagal mendaftarkan tugas. Pastikan dijalankan sebagai administrator.
 )

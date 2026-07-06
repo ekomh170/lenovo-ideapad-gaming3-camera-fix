@@ -11,9 +11,9 @@ file driver yang diubah.** Cocok untuk kasus koneksi kamera yang _marginal_
 
 > ⚠️ **Spesifik hardware.** Script ini di-hardcode untuk:
 >
-> - Kamera target: `USB\VID_5986&PID_212B`
+> - Kamera target: `USB\VID_32E6&PID_D112`
 > - Device gagal: `USB\VID_0000&PID_0002` (USB gagal lapor identitas)
-> - Lokasi port: `6&277001A1&0&3`
+> - Lokasi port: `7&1F7B3C11`
 >
 > Kalau laptop kamu beda, sesuaikan dulu Hardware ID di dalam script
 > (lihat [Menyesuaikan untuk laptop lain](#menyesuaikan-untuk-laptop-lain)).
@@ -116,7 +116,7 @@ Hardware ID di atas spesifik untuk unit ini. Untuk laptop lain:
    ```powershell
    Get-PnpDevice -Class Camera,Image | Format-List FriendlyName,InstanceId,Status
    ```
-2. Ganti string `VID_5986&PID_212B`, `VID_0000&PID_0002`, dan `6&277001A1&0&3`
+2. Ganti string `VID_32E6&PID_D112`, `VID_0000&PID_0002`, dan `7&1F7B3C11`
    di dalam `fix-camera.cmd`, `camera-autofix.ps1`, dan `watch-camera.cmd`
    sesuai hasil di atas.
 
